@@ -1,2 +1,11 @@
-# NHANES-Diurnal-Phenotypes-Survival
-Analytical pipeline for time-series clustering of diurnal physical activity phenotypes and survival modeling using NHANES minute-level data.
+Project Title: Time-Series Clustering of Diurnal Physical Activity Phenotypes and Mortality Risk
+
+This repository contains the analytical pipeline for the extraction, preprocessing, unsupervised machine learning clustering, and survival analysis of minute-level physical activity data from the National Health and Nutrition Examination Survey. The computational workflow is modularized into data manipulation, temporal morphological clustering, and survey-weighted statistical modeling.
+
+The repository is structured into three primary directories. The data directory is designated for the raw uncompressed survey files. The modeling directory stores the executable analytical scripts. The output directory is generated during script execution to warehouse intermediate datasets, final analytical matrices, and publication-ready figures.
+
+The analytical scripts located in the modeling directory are divided into two distinct files. The primary statistical script is named data_processing_and_survival_modeling.R, which manages the initial extraction of demographic, clinical, and minute-level accelerometer data, followed by the final survey-weighted baseline characteristics evaluation and Cox proportional hazards regression analyses. The machine learning script is named time_series_clustering.py, which is responsible for the intermediate Gaussian smoothing of aggregated temporal waveforms and the execution of K-Means clustering to derive chronobiological phenotypes.
+
+To replicate the study findings, the analytical pipeline must be executed in a specific sequential order. Initially, the first segment of data_processing_and_survival_modeling.R must be executed to process the raw datasets and aggregate the 1440-minute activity waveforms. Subsequently, time_series_clustering.py must be run to standardize the signals, identify the morphological patterns, and assign distinct diurnal movement phenotypes. Finally, the latter segment of data_processing_and_survival_modeling.R is executed to merge the clustering results with the principal cohort and compute the multi-variable adjusted survival models.
+
+The R environment requires the installation of tidyverse, haven, readr, svglite, survival, and survey packages. The Python environment requires numpy, pandas, matplotlib, seaborn, scipy, and scikit-learn.
